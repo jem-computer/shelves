@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.scratch/
+.shelves/
+*.sqlite
+*.sqlite-*
+*.epub
+*.pdf
+*.app/
+.DS_Store
+.env
+.env.*
+!.env.example

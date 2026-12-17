@@ -1,0 +1,220 @@
+.details {
+  width: min(1020px, 94vw);
+  height: min(860px, 91dvh);
+  grid-template-columns: min(33%, 280px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.reading {
+  container-type: inline-size;
+}
+.reader-nav,
+.reader-nav > div {
+  display: flex;
+  align-items: center;
+}
+.reader-nav {
+  flex: none;
+  flex-wrap: wrap;
+  color: var(--green);
+  font-size: 13px;
+  gap: 6px 12px;
+  justify-content: space-between;
+  padding: 12px 58px 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.reader-nav button {
+  border-radius: 6px;
+  min-width: 32px;
+  min-height: 32px;
+  font-size: 19px;
+}
+.reader-turn button {
+  font-size: 24px;
+}
+.reader-turn input {
+  appearance: textfield;
+  text-align: center;
+  padding: 5px 1px;
+  background: #fff9;
+  border-color: #234e3e40;
+  border-radius: 5px;
+}
+.reader-turn input::-webkit-inner-spin-button,
+.reader-turn input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+.reader-turn label {
+  padding: 0 5px;
+  font-variant-numeric: tabular-nums;
+}
+.reader-nav button:enabled:hover {
+  background: #234e3e12;
+}
+.reader-zoom button:nth-child(2) {
+  font-size: 12px;
+  min-width: 40px;
+}
+.reader-mode {
+  border-radius: 9px;
+  padding: 3px;
+  background: #eeece4;
+}
+.reader-mode button {
+  padding: 0 12px;
+  min-height: 28px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.reader-mode button[aria-pressed="true"]:enabled {
+  background: var(--green);
+  color: white;
+}
+.reader-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  flex: 1;
+  padding: 16px clamp(18px, 6cqw, 50px) 36px;
+  color: #30342e;
+  overflow-wrap: anywhere;
+}
+.reader-scroll:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -3px;
+}
+.reader-status {
+  color: #585e54;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 auto 18px;
+}
+.reader-status button {
+  text-decoration: underline;
+  margin-left: 8px;
+}
+.reader-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.reader-body {
+  font: calc(18px * var(--scale))/1.6 var(--serif);
+  max-width: 62ch;
+  margin: 0 auto;
+}
+.reader-body :is(p, pre, figure, blockquote, table, ul, ol, dl) {
+  margin: 0 0 1em;
+}
+.reader-body :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--serif);
+  line-height: 1.18;
+  letter-spacing: normal;
+  max-width: none;
+  margin: 1.1em 0 0.5em;
+}
+.reader-body :first-child {
+  margin-top: 0;
+}
+.reader-body h1 {
+  font-size: 1.95em;
+  overflow: visible;
+  white-space: normal;
+}
+.reader-body h2 {
+  font-size: 1.45em;
+}
+.reader-body blockquote {
+  font: italic 1em/1.6 var(--serif);
+}
+.reader-body pre {
+  white-space: pre-wrap;
+}
+.reader-body img {
+  max-width: 100%;
+  height: auto;
+}
+.reader-body figure img {
+  display: block;
+  margin: auto;
+}
+.reader-body figcaption {
+  font-size: 0.85em;
+  color: #535950;
+  text-align: center;
+  margin-top: 0.4em;
+}
+.reader-body :is(td, th) {
+  border-bottom: 1px solid var(--line);
+  padding: 0.3em;
+}
+.reader-page {
+  background: #e5e3db;
+  padding: 18px;
+}
+.reader-page .reader-body {
+  width: calc(100% * var(--scale));
+  max-width: none;
+}
+.reader-page img {
+  display: block;
+  width: 100%;
+  box-shadow: 0 1px 6px #18180e27;
+}
+@container (max-width: 520px) {
+  .reader-nav {
+    padding: 8px 44px 8px 8px;
+    gap: 5px;
+  }
+  .reader-mode button {
+    padding: 0 8px;
+  }
+}
+@container (max-width: 452px) {
+  .reader-turn {
+    width: 100%;
+    justify-content: center;
+  }
+  .reader-nav {
+    justify-content: space-evenly;
+  }
+}
+@media (max-width: 760px) {
+  .details > .book-info {
+    max-height: min(30dvh, 235px);
+    overflow: auto;
+  }
+  .reader-nav {
+    padding: 8px;
+  }
+  .reader-page {
+    padding: 8px;
+  }
+}
+@media (max-height: 640px) {
+  .details {
+    overflow: auto;
+    grid-template-rows: minmax(440px, 1fr);
+  }
+  .details .reading {
+    min-height: 400px;
+  }
+}
+.reader-body h3 {
+  display: block;
+  height: auto;
+  padding: 0;
+  font: bold 1.2em/1.2 var(--serif);
+  color: inherit;
+  text-transform: none;
+}
+.reader-folio {
+  font:
+    0.78em/1.4 -apple-system,
+    sans-serif;
+  color: #61685d;
+  margin-bottom: 1.5em;
+  white-space: pre-wrap;
+}

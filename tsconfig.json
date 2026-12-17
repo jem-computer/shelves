@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "ESNext", "moduleResolution": "bundler", "target": "ES2023",
+    "strict": true, "allowImportingTsExtensions": true, "noEmit": true,
+    "skipLibCheck": true, "erasableSyntaxOnly": true,
+    "types": ["node","vite/client"]
+  },
+  "include": ["ui", "server", "scripts", "tests", "vite.config.ts"]
+}
